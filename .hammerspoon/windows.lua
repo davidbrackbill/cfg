@@ -43,6 +43,8 @@ end
 
 -- ── toggle between last two windows on current screen ──────────────────────────
 
+local cycleWindowsDir  -- forward declaration; defined below
+
 function M.toggleLastWindow()
   local focused = hs.window.focusedWindow()
   if not focused then return end
@@ -66,7 +68,7 @@ local wf = hs.window.filter.new():setDefaultFilter({ visible = true, currentSpac
 
 -- ── window cycling on current screen ─────────────────────────────────────────
 
-local function cycleWindowsDir(direction)
+function cycleWindowsDir(direction)
   local focused = hs.window.focusedWindow()
   if not focused then return end
 
