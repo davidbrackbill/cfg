@@ -63,6 +63,10 @@ if [ ! -d "$HOME/.cfg" ]; then
     echo "==> Setting up bare repo at ~/.cfg..."
     cp -r "$REPO_DIR/.git" "$HOME/.cfg"
     git --git-dir="$HOME/.cfg" config --bool core.bare true
+    # The clone's index says every file is already checked out, which makes
+    # `cfg checkout` a no-op that reports them all as deleted. Without an index,
+    # checkout writes the files and refuses to clobber existing ones.
+    rm -f "$HOME/.cfg/index"
 else
     echo "==> ~/.cfg already exists, skipping bare repo setup."
 fi
