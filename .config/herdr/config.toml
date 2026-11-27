@@ -4,6 +4,7 @@ onboarding = false
 name = "catppuccin"
 
 [terminal]
+default_shell = "/opt/homebrew/bin/bash"
 new_cwd = "follow"
 
 [keys]
