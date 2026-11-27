@@ -216,7 +216,7 @@ fi
 [ -n "$TMUX" ] && PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND; }~/.tmux/plugins/tmux-continuum/scripts/continuum_save.sh"
 
 export PATH="/opt/homebrew/opt/openjdk@11/bin:$PATH"
-. "$HOME/.cargo/env"
+safe_source "$HOME/.cargo/env"
 
 # Something setting this can prevent Lazygit amend commit from opening in nvim
 unset GIT_EDITOR

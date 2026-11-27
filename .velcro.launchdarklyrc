@@ -30,7 +30,10 @@ go() {
     command go "$@"
 }
 
-source ~/.launchdarklyrc
+# Only present on machines bootstrapped with LD's mac-setup
+if [[ -f ~/.launchdarklyrc ]]; then
+    source ~/.launchdarklyrc
+fi
 
 unset -f goenv go
 unset _goenv_bin _goenv_cache
