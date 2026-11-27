@@ -32,7 +32,8 @@ brew install --cask \
     raycast \
     hammerspoon \
     betterdisplay \
-    session-manager-plugin
+    session-manager-plugin \
+    font-iosevka
 
 # ── Runtimes (via mise) ────────────────────────────────────────────────────────
 echo "==> Installing runtimes via mise..."
