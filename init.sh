@@ -22,7 +22,8 @@ brew install \
     ankitpokhrel/jira-cli/jira-cli \
     docker-credential-helper-ecr \
     go-task \
-    cloc
+    cloc \
+    herdr
 
 echo "==> Installing casks..."
 brew tap notwadegrimridge/brew
