@@ -45,11 +45,6 @@ mise reshim
 pnpm add -g @mermaid-js/mermaid-cli @aashari/mcp-server-atlassian-confluence sql-formatter tsc-files typescript@5.9.2 typescript-language-server
 npx puppeteer browsers install chrome-headless-shell
 
-# ── termag CLI (DevSpeed agent boxes; needs Lumos "Termag Access") ────────────
-echo "==> Installing termag CLI..."
-[ -d "$HOME/ld/termag" ] || git clone git@github.com:launchdarkly/termag.git "$HOME/ld/termag"
-make -C "$HOME/ld/termag" install-cli
-
 # ── pre-commit (linting/formatting hooks for foundation) ─────────────────────
 echo "==> Installing pre-commit..."
 mise use -g pipx:pre-commit
