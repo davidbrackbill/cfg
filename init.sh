@@ -88,6 +88,9 @@ if ! cfg checkout 2>/dev/null; then
 fi
 
 cfg config status.showUntrackedFiles no
+# .gitconfig enables fsmonitor globally; for a work tree of all of ~ its daemon
+# crawls the whole home dir and hangs `cfg status`
+cfg config core.fsmonitor false
 
 # ── Git global config ──────────────────────────────────────────────────────────
 git config --global core.excludesfile ~/.gitignore_global
