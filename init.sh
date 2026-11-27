@@ -43,6 +43,9 @@ eval "$(mise activate bash)"
 # Node 25+ no longer bundles corepack; only disable its shims when it exists
 if command -v corepack &>/dev/null; then corepack disable pnpm yarn; fi
 mise reshim
+# Newer pnpm (seen on 12) refuses global installs unless $PNPM_HOME/bin is on PATH
+export PNPM_HOME="$HOME/Library/pnpm"
+export PATH="$PNPM_HOME/bin:$PATH"
 pnpm add -g @mermaid-js/mermaid-cli @aashari/mcp-server-atlassian-confluence sql-formatter tsc-files typescript@5.9.2 typescript-language-server
 npx puppeteer browsers install chrome-headless-shell
 

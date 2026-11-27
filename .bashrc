@@ -39,9 +39,10 @@ export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quo
 
 # PNPM
 export PNPM_HOME="$HOME/Library/pnpm"
+# Newer pnpm (seen on 12) installs global binaries to $PNPM_HOME/bin
 case ":$PATH:" in
-    *":$PNPM_HOME:"*) ;;
-    *) export PATH="$PNPM_HOME:$PATH" ;;
+    *":$PNPM_HOME/bin:"*) ;;
+    *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 
 # Go tools
