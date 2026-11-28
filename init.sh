@@ -127,6 +127,14 @@ EOF
     echo "  Saved to ~/.git.env"
 fi
 
+# ── flagpls (nvim LD flag lookup; ~/.config/nvim/lua/flagpls.lua links here) ──
+# Optional: needs an SSH key with launchdarkly-labs SSO access. nvim skips the
+# plugin when the clone is missing, so a failure here is not fatal.
+echo "==> Cloning flagpls..."
+[ -d "$HOME/ld/flagpls" ] \
+    || GIT_SSH_COMMAND="ssh -o BatchMode=yes" git clone git@github.com:launchdarkly-labs/flagpls.git "$HOME/ld/flagpls" \
+    || echo "  flagpls clone failed (needs SSH key + launchdarkly-labs SSO): nvim runs without it"
+
 # ── nit (PR review suggestions; its skill is tracked in ~/.cfg) ────────────────
 echo "==> Installing nit..."
 uv tool install git+https://github.com/launchdarkly-labs/nit \
