@@ -8,5 +8,5 @@ max_height = 0
 
 [opener]
 edit = [
-	{ run = '${EDITOR:=nvim} "$@"', desc = "$EDITOR", block = true, for = "unix" },
+	{ run = '${EDITOR:=nvim} %s', desc = "$EDITOR", block = true, for = "unix" },
 ]
