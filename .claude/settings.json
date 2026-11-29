@@ -1,4 +1,15 @@
 {
+  "cleanupPeriodDays": 36500,
+  "env": {
+    "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
+    "CLAUDE_CODE_ENHANCED_TELEMETRY_BETA": "1",
+    "OTEL_TRACES_EXPORTER": "otlp",
+    "OTEL_EXPORTER_OTLP_TRACES_PROTOCOL": "grpc",
+    "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT": "http://localhost:4317",
+    "OTEL_TRACES_EXPORT_INTERVAL": "1000",
+    "OTEL_LOG_TOOL_DETAILS": "1",
+    "OTEL_LOG_USER_PROMPTS": "1"
+  },
   "attribution": {
     "commit": "Claude <claude@anthropic.com>",
     "pr": "Claude <claude@anthropic.com>"
@@ -127,17 +138,6 @@
       "~/ld"
     ]
   },
-  "env": {
-    "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
-    "CLAUDE_CODE_ENHANCED_TELEMETRY_BETA": "1",
-    "OTEL_TRACES_EXPORTER": "otlp",
-    "OTEL_EXPORTER_OTLP_TRACES_PROTOCOL": "grpc",
-    "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT": "http://localhost:4317",
-    "OTEL_TRACES_EXPORT_INTERVAL": "1000",
-    "OTEL_LOG_TOOL_DETAILS": "1",
-    "OTEL_LOG_USER_PROMPTS": "1"
-  },
-  "cleanupPeriodDays": 36500,
   "model": "sonnet",
   "hooks": {
     "Notification": [
@@ -259,7 +259,8 @@
     "typescript-lsp@claude-plugins-official": true,
     "launchdarkly@launchdarkly-ai-tooling": false,
     "frontend-design@claude-plugins-official": true,
-    "typesafe@typesafe-ai": true
+    "typesafe@typesafe-ai": true,
+    "swift-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "launchdarkly-ai-tooling": {

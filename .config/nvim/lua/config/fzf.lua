@@ -1,28 +1,8 @@
--- [[ Configure fzf-lua ]]
-local fzf = require('fzf-lua')
-
-fzf.setup({
-  'max-perf',
-  winopts = {
-    height = 0.60,
-    width  = 0.95,
-    row    = 0.40,
-    preview = {
-      hidden  = 'hidden',
-      layout  = 'vertical',
-      vertical = 'down:50%',
-    },
-  },
-  keymap = {
-    fzf = {
-      ['esc'] = 'abort',
-      ['ctrl-j'] = 'preview-down',
-      ['ctrl-k'] = 'preview-up',
-    },
-  },
-  fzf_opts = {
-    ['--layout'] = 'reverse',
-  },
+-- Keymaps live here; the plugin loads (and runs setup) on first use.
+local fzf = setmetatable({}, {
+  __index = function(_, k)
+    return function(...) return require('fzf-lua')[k](...) end
+  end,
 })
 
 local function _grep_oldfiles()
@@ -35,32 +15,6 @@ local function _grep_oldfiles()
     end
   end
   fzf.live_grep({ files = valid_files })
-end
-
--- Wrapper: live_grep + populate quickfix + search register
-local function _live_grep_with_qf(opts)
-  -- Store the search pattern before opening fzf
-  local last_query = ''
-
-  fzf.live_grep(vim.tbl_extend('force', opts, {
-    actions = {
-      ['default'] = function(selected)
-        if selected and #selected > 0 then
-          -- Extract pattern from fzf query if available
-          -- For now, open the file (live_grep default behavior)
-          vim.cmd('edit ' .. selected[1])
-
-          -- Populate quickfix with all matches for this pattern
-          -- This requires running grep command separately
-          vim.cmd('silent grep! --vimgrep ' .. vim.fn.escape(last_query, '/'))
-          vim.cmd('cfirst')
-
-          -- Set search register for n/N navigation
-          vim.fn.setreg('/', last_query)
-        end
-      end
-    }
-  }))
 end
 
 local function _find_git_root()

@@ -21,7 +21,7 @@ last_pane = ["alt+l", "cmd+l"]
 goto = "cmd+slash"
 previous_workspace = "cmd+shift+j"
 next_workspace = "cmd+shift+k"
-next_agent = "cmd+;"
+next_agent = ""   # cmd+; now belongs to db.agent-tools next-needy
 rename_tab = "prefix+comma"
 rename_workspace = "prefix+$"
 toggle_sidebar = "cmd+b"
@@ -86,3 +86,10 @@ resume_agents_on_restore = true
 [experimental]
 pane_history = true
 
+
+# next blocked agent, else next done agent (plugin: ~/.herdr/plugins/agent-tools)
+[[keys.command]]
+key = "cmd+;"
+type = "plugin_action"
+command = "db.agent-tools.next-needy"
+description = "next blocked agent, else next done"

@@ -5,15 +5,17 @@ local on_attach = function(_, bufnr)
     vim.keymap.set('n', keys, func, { buffer = bufnr, desc = desc })
   end
 
-  local fzf = require('fzf-lua')
+  local function fzf(name)
+    return function() require('fzf-lua')[name]() end
+  end
 
   nmap('<leader>n', vim.lsp.buf.rename, 'Rename')
   nmap('\\\\!', vim.lsp.buf.code_action, 'Code action')
 
-  nmap('gd', fzf.lsp_definitions, 'Definition')
-  nmap('gr', fzf.lsp_references, 'References')
-  nmap('gI', fzf.lsp_implementations, 'Implementation')
-  nmap('gy', fzf.lsp_typedefs, 'Type definition')
+  nmap('gd', fzf('lsp_definitions'), 'Definition')
+  nmap('gr', fzf('lsp_references'), 'References')
+  nmap('gI', fzf('lsp_implementations'), 'Implementation')
+  nmap('gy', fzf('lsp_typedefs'), 'Type definition')
   nmap('gh', vim.lsp.buf.hover, 'Hover Documentation')
   nmap('gH', vim.lsp.buf.signature_help, 'Signature Documentation')
   nmap('gD', vim.lsp.buf.declaration, 'Declaration')
@@ -26,12 +28,9 @@ end
 -- mason-lspconfig requires mason to be set up first
 require('mason').setup()
 
-local capabilities = require('blink.cmp').get_lsp_capabilities()
-
 -- Global defaults applied to all servers (replaces setup_handlers default function)
 vim.lsp.config('*', {
   on_attach = on_attach,
-  capabilities = capabilities,
 })
 
 -- Per-server settings

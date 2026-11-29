@@ -14,7 +14,7 @@ vim.opt.rtp:prepend(lazypath)
 
 require('lazy').setup({
 
-  'tpope/vim-sleuth',
+  { 'tpope/vim-sleuth', event = { 'BufReadPre', 'BufNewFile' } },
 
   {
     'catppuccin/nvim',
@@ -43,52 +43,20 @@ require('lazy').setup({
   },
 
   {
-    'folke/neoconf.nvim',
-    lazy = false, -- must load before lspconfig
-    config = true,
-  },
-
-  {
     'neovim/nvim-lspconfig',
+    event = { 'BufReadPre', 'BufNewFile' },
     dependencies = {
-      { 'williamboman/mason.nvim',   config = true },
+      'williamboman/mason.nvim',
       'williamboman/mason-lspconfig.nvim',
-      { 'arkav/lualine-lsp-progress' },
-      'saghen/blink.cmp',
     },
+    config = function() require('config.lsp') end,
   },
 
-  {
-    'folke/lazydev.nvim',
-    ft = 'lua',
-    opts = {
-      library = {
-        { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
-      },
-    },
-  },
-
-  {
-    'saghen/blink.cmp',
-    version = '*',
-    dependencies = { 'rafamadriz/friendly-snippets' },
-    opts = {
-      keymap = {
-        preset      = 'default',
-        ['<Tab>']   = { 'show', 'select_next', 'snippet_forward', 'fallback' },
-        ['<S-Tab>'] = { 'select_prev', 'snippet_backward', 'fallback' },
-      },
-      completion = {
-        menu = { auto_show = false },
-      },
-      sources = {
-        default = { 'lsp', 'path', 'snippets', 'buffer' },
-      },
-    },
-  },
+  { 'williamboman/mason.nvim', cmd = 'Mason', lazy = true },
 
   {
     'folke/which-key.nvim',
+    event = 'VeryLazy',
     opts = {
       preset = "helix",
       delay = 0,
@@ -102,8 +70,6 @@ require('lazy').setup({
         { '<leader>',  group = 'Commands' },
         { '\\',        group = 'Diagnostics' },
         { 'g',         group = 'Goto' },
-        { ']',         group = 'Treesitter->' },
-        { '[',         group = '<-Treesitter' },
       },
       icons = {
         breadcrumb = "",
@@ -124,6 +90,7 @@ require('lazy').setup({
 
   {
     'lewis6991/gitsigns.nvim',
+    event = { 'BufReadPost', 'BufNewFile' },
     opts = {
       -- See `:help gitsigns.txt`
       signs = {
@@ -194,7 +161,8 @@ require('lazy').setup({
 
   {
     'nvim-lualine/lualine.nvim',
-    dependencies = { 'catppuccin/nvim' },
+    event = 'VeryLazy',
+    dependencies = { 'arkav/lualine-lsp-progress' },
     opts = {
       options = {
         theme = 'auto',
@@ -215,54 +183,40 @@ require('lazy').setup({
 
   {
     'ibhagwan/fzf-lua',
+    lazy = true, -- loaded by the keymaps in config/fzf.lua
+    opts = {
+      'max-perf',
+      winopts = {
+        height = 0.60,
+        width  = 0.95,
+        row    = 0.40,
+        preview = {
+          hidden  = 'hidden',
+          layout  = 'vertical',
+          vertical = 'down:50%',
+        },
+      },
+      keymap = {
+        fzf = {
+          ['esc'] = 'abort',
+          ['ctrl-j'] = 'preview-down',
+          ['ctrl-k'] = 'preview-up',
+        },
+      },
+      fzf_opts = {
+        ['--layout'] = 'reverse',
+      },
+    },
   },
 
   {
+    -- Highlighting is built into nvim (see config/treesitter.lua); the plugin
+    -- is only needed to install parsers: :TSInstall <lang>
     'nvim-treesitter/nvim-treesitter',
-    dependencies = {
-      'nvim-treesitter/nvim-treesitter-textobjects',
-    },
+    lazy = true,
+    cmd = { 'TSInstall', 'TSUpdate', 'TSUninstall' },
     build = ':TSUpdate',
   },
-
-  {
-    "mikavilpas/yazi.nvim",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-    },
-    event = "VeryLazy",
-    keys = {
-      {
-        "<leader>L",
-        function() require("yazi").yazi() end,
-        desc = "List files (yazi)"
-      },
-    },
-    ---@type YaziConfig
-    opts = {
-      open_for_directories = true,
-    },
-  },
-
-
-  {
-    'stevearc/conform.nvim',
-    opts = {
-      formatters_by_ft = {
-        sql = { 'sql_formatter' },
-      },
-      formatters = {
-        sql_formatter = require('config.formatters').sql_formatter,
-      },
-      format_on_save = function(bufnr)
-        if vim.bo[bufnr].filetype == 'sql' then
-          return { timeout_ms = 500 }
-        end
-      end,
-    },
-  },
-
-  { import = 'plugins' },
 
 }, {
   git = {

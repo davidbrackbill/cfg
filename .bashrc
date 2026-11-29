@@ -198,7 +198,7 @@ export PATH="$HOME/.local/share/mise/shims:$PATH"
 
 # [[Goenv]]
 export GOENV_ROOT="$HOME/.goenv"
-export PATH="$GOENV_ROOT/versions/1.26.2/bin:$PATH"
+export PATH="$GOENV_ROOT/shims:$GOENV_ROOT/bin:$PATH"
 export GOTOOLCHAIN=local
 export GO_BUILD_DEFINITIONS="$GOENV_ROOT/plugins/go-build/share/go-build"
 

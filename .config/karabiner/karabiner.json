@@ -2,18 +2,96 @@
     "profiles": [
         {
             "complex_modifications": {
-                "parameters": { "basic.to_if_alone_timeout_milliseconds": 80 },
+                "parameters": {
+                    "basic.to_if_alone_timeout_milliseconds": 80
+                },
                 "rules": [
                     {
-                        "description": "Left Shift alone → Escape",
+                        "description": "Cmd(+Shift)+Caps Lock → Cmd(+Shift)+F18",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "caps_lock",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "command"
+                                        ],
+                                        "optional": [
+                                            "shift"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f18",
+                                        "modifiers": [
+                                            "left_command"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Shift+Caps Lock → F20",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "caps_lock",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "shift"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f20"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Option+Caps Lock → F16",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "caps_lock",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "option"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "f16"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Caps Lock alone → Escape, held → Control",
                         "manipulators": [
                             {
                                 "from": {
-                                    "key_code": "left_shift",
-                                    "modifiers": { "optional": ["any"] }
+                                    "key_code": "caps_lock"
                                 },
-                                "to": [{ "key_code": "left_shift" }],
-                                "to_if_alone": [{ "key_code": "escape" }],
+                                "to": [
+                                    {
+                                        "key_code": "left_control"
+                                    }
+                                ],
+                                "to_if_alone": [
+                                    {
+                                        "key_code": "escape"
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -29,28 +107,58 @@
                     },
                     "simple_modifications": [
                         {
-                            "from": { "key_code": "left_command" },
-                            "to": [{ "key_code": "left_option" }]
+                            "from": {
+                                "key_code": "left_command"
+                            },
+                            "to": [
+                                {
+                                    "key_code": "left_option"
+                                }
+                            ]
                         },
                         {
-                            "from": { "key_code": "left_option" },
-                            "to": [{ "key_code": "left_command" }]
+                            "from": {
+                                "key_code": "left_option"
+                            },
+                            "to": [
+                                {
+                                    "key_code": "left_command"
+                                }
+                            ]
                         }
                     ]
                 }
             ],
             "fn_function_keys": [
                 {
-                    "from": { "key_code": "f3" },
-                    "to": [{ "key_code": "vk_none" }]
+                    "from": {
+                        "key_code": "f3"
+                    },
+                    "to": [
+                        {
+                            "key_code": "vk_none"
+                        }
+                    ]
                 },
                 {
-                    "from": { "key_code": "f4" },
-                    "to": [{ "key_code": "vk_none" }]
+                    "from": {
+                        "key_code": "f4"
+                    },
+                    "to": [
+                        {
+                            "key_code": "vk_none"
+                        }
+                    ]
                 },
                 {
-                    "from": { "key_code": "f5" },
-                    "to": [{ "key_code": "vk_none" }]
+                    "from": {
+                        "key_code": "f5"
+                    },
+                    "to": [
+                        {
+                            "key_code": "vk_none"
+                        }
+                    ]
                 }
             ],
             "name": "Default",
@@ -58,28 +166,18 @@
             "simple_modifications": [
                 {
                     "from": {
-                        "key_code": "caps_lock",
-                        "modifiers": { "mandatory": ["option"] }
-                    },
-                    "to": [{ "key_code": "f16" }]
-                },
-                {
-                    "from": {
-                        "key_code": "caps_lock",
-                        "modifiers": { "mandatory": ["shift"] }
-                    },
-                    "to": [{ "key_code": "f20" }]
-                },
-                {
-                    "from": { "key_code": "caps_lock" },
-                    "to": [{ "key_code": "f18" }]
-                },
-                {
-                    "from": {
                         "key_code": "h",
-                        "modifiers": { "mandatory": ["command"] }
+                        "modifiers": {
+                            "mandatory": [
+                                "command"
+                            ]
+                        }
                     },
-                    "to": [{ "key_code": "f19" }]
+                    "to": [
+                        {
+                            "key_code": "f19"
+                        }
+                    ]
                 }
             ],
             "virtual_hid_keyboard": {
