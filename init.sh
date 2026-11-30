@@ -21,7 +21,7 @@ brew install \
     timg \
     ankitpokhrel/jira-cli/jira-cli \
     docker-credential-helper-ecr \
-    go-task \
+    go go-task \
     cloc \
     herdr
 
@@ -134,6 +134,13 @@ echo "==> Cloning flagpls..."
 [ -d "$HOME/ld/flagpls" ] \
     || GIT_SSH_COMMAND="ssh -o BatchMode=yes" git clone git@github.com:launchdarkly-labs/flagpls.git "$HOME/ld/flagpls" \
     || echo "  flagpls clone failed (needs SSH key + launchdarkly-labs SSO): nvim runs without it"
+
+# ── borg (auto-enhancement layer; local repo at ~/db/borg, no remote yet) ────
+if [ -d "$HOME/db/borg" ]; then
+    echo "==> Linking borg hooks..."
+    mkdir -p "$HOME/.claude/skills/handoff"
+    ln -sf "$HOME/db/borg/hooks/handoff.py" "$HOME/.claude/skills/handoff/handoff.py"
+fi
 
 # ── nit (PR review suggestions; its skill is tracked in ~/.cfg) ────────────────
 echo "==> Installing nit..."
