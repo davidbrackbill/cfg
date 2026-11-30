@@ -130,14 +130,6 @@ echo "==> Cloning flagpls..."
     || GIT_SSH_COMMAND="ssh -o BatchMode=yes" git clone git@github.com:launchdarkly-labs/flagpls.git "$HOME/ld/flagpls" \
     || echo "  flagpls clone failed (needs SSH key + launchdarkly-labs SSO): nvim runs without it"
 
-# ── borg (auto-enhancement layer; local repo at ~/db/borg, no remote yet) ────
-if [ -d "$HOME/db/borg" ]; then
-    echo "==> Linking borg hooks..."
-    mkdir -p "$HOME/.claude/skills/handoff"
-    ln -sf "$HOME/db/borg/hooks/handoff.py" "$HOME/.claude/skills/handoff/handoff.py"
-    mkdir -p "$HOME/.claude/hooks"
-    ln -sf "$HOME/db/borg/hooks/guards.py" "$HOME/.claude/hooks/borg-guards.py"
-fi
 
 # ── nit (PR review suggestions; its skill is tracked in ~/.cfg) ────────────────
 echo "==> Installing nit..."

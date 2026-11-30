@@ -168,7 +168,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/db/.claude/hooks/borg-guards.py pre"
+            "command": "/Users/db/.claude/hooks/guards.py pre"
           }
         ]
       }
@@ -198,7 +198,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/db/.claude/hooks/borg-guards.py post"
+            "command": "/Users/db/.claude/hooks/guards.py post"
           }
         ]
       }

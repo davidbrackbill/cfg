@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  echo "usage: herdr-send <workspace> <tab> <message> [--cwd DIR] [--model MODEL] [--kind KIND] [--timeout SEC]" >&2
+  exit 2
+}
+
+[ $# -ge 3 ] || usage
+ws_label=$1 tab_label=$2 message=$3
+shift 3
+
+cwd=$PWD kind=claude model="" timeout=60
+while [ $# -gt 0 ]; do
+  case $1 in
+    --cwd) cwd=$2 ;;
+    --model) model=$2 ;;
+    --kind) kind=$2 ;;
+    --timeout) timeout=$2 ;;
+    *) usage ;;
+  esac
+  shift 2
+done
+
+fail() { echo "failed: $*" >&2; exit 1; }
+
+ws=$(herdr workspace list | jq -r --arg l "$ws_label" '[.result.workspaces[] | select(.label == $l)][0].workspace_id // empty')
+if [ -z "$ws" ]; then
+  ws=$(herdr workspace create --cwd "$cwd" --label "$ws_label" --no-focus | jq -r '.result.workspace.workspace_id // empty')
+  [ -n "$ws" ] || fail "could not create workspace $ws_label"
+fi
+
+tab=$(herdr tab list --workspace "$ws" | jq -r --arg l "$tab_label" '[.result.tabs[] | select(.label == $l)][0].tab_id // empty')
+if [ -z "$tab" ]; then
+  tab=$(herdr tab create --workspace "$ws" --cwd "$cwd" --label "$tab_label" --no-focus | jq -r '.result.tab.tab_id // empty')
+  [ -n "$tab" ] || fail "could not create tab $tab_label"
+fi
+
+pane=$(herdr pane list --workspace "$ws" | jq -r --arg t "$tab" '[.result.panes[] | select(.tab_id == $t)][0].pane_id // empty')
+[ -n "$pane" ] || fail "no pane in tab $tab"
+
+agent=$(herdr pane get "$pane" | jq -r '.result.pane.agent // empty')
+if [ -z "$agent" ]; then
+  extra=()
+  [ -z "$model" ] || extra=(-- --model "$model")
+  herdr agent start "$tab_label" --kind "$kind" --pane "$pane" "${extra[@]}" >/dev/null 2>&1 || fail "could not start $kind in $pane"
+fi
+
+out=$(herdr agent prompt "$pane" "$message" --wait --timeout $((timeout * 1000)) 2>&1) || {
+  code=$(printf '%s' "$out" | jq -r '.error.code // empty' 2>/dev/null || true)
+  fail "${code:-prompt error} ($pane)"
+}
+
+status=$(herdr pane get "$pane" | jq -r '.result.pane.agent_status // "unknown"')
+echo "sent to $ws_label/$tab_label ($pane): $status"

@@ -24,11 +24,15 @@ example when the user just told you what the worker should do. Commit or note an
 head first: the script can only hand over what is in the transcript, git, or the todo list. If a cron job or other
 session-only schedule belongs to the work, cancel it (CronDelete) and say so in `--next`, because it will not survive.
 
-The script writes `~/.shadow/handoffs/<session-id>.md`, opens a herdr tab in the session's working directory,
+The script writes `~/.claude/handoffs/<session-id>.md`, opens a herdr tab in the session's working directory,
 starts `claude` on the chosen model, and sends a prompt that begins with
-`<agent-prompt from="<session-id>" via="handoff"/>` so shadow can tell it apart from the user's own prompts. It
+`<agent-prompt from="<session-id>" via="handoff"/>` so tools reading the transcript can tell it apart from the user's own prompts. It
 prints JSON with the tab, pane, context file and whether the worker started. Outside herdr it prints the command
 for the user to run instead. `--dry-run` writes the context file and prints the prompt without starting anything.
+
+To message the worker again, or to start one without the script, use `~/.claude/skills/herdr/herdr-send <workspace>
+<tab> "<message>" [--cwd <dir>] [--model <model>]`. It finds or creates the workspace and tab by label, starts the
+agent if none is running, submits the prompt, and prints one line (`sent to ws/tab (pane): done`, or `failed: <code>`).
 
 If `started` is false, check the pane (`herdr agent read <pane> --source recent-unwrapped --lines 40`) and send
 `herdr agent send-keys <pane> Enter` if the prompt is sitting unsubmitted. Never answer the worker's permission
