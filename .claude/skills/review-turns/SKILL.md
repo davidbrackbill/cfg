@@ -15,8 +15,8 @@ output is a report of concrete, evidence-backed proposals. This is a read-only r
 
 ## Data
 
-`~/db/borg/tools/turns --since <window>` prints every turn as a JSON line, oldest first per session (`--kind`
-filters; pass session ids to limit it). Kinds: `prompt` (typed while Claude waited), `queued` (typed while Claude
+shadow's `get_turns` MCP tool (`since=<window>`, paged with `offset`) returns every turn, oldest first (`kind` and
+`session_ids` filter it). Kinds: `prompt` (typed while Claude waited), `queued` (typed while Claude
 worked), `answer` (AskUserQuestion), `rejection` (rejected tool call or plan), `handoff` (a handoff script started the
 session, not the user; `from_session` names the session it came from).
 Each has `path` and `line` into the session transcript JSONL, `cwd` and `branch` (group turns into work items by
@@ -62,7 +62,7 @@ Do every step yourself; don't spawn subagents.
 
 ## Output
 
-Write the report to `~/.borg/reviews/<date>-<window>.md`, with per-turn labels in `~/.borg/reviews/<date>-<window>-labels.jsonl`:
+Write the report to `~/.shadow/reviews/<date>-<window>.md`, with per-turn labels in `~/.shadow/reviews/<date>-<window>-labels.jsonl`:
 
 1. Summary: counts per class and kind, and the share of turns that were avoidable.
 2. Taxonomy findings: what fit, what didn't, a revised taxonomy with a definition and 2 real examples per class.
