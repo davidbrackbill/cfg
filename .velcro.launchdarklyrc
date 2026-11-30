@@ -17,6 +17,8 @@ if [[ -x "$_goenv_bin" ]]; then
             > "$_goenv_cache"
     fi
     goenv() { [[ "$*" == "init -" ]] && { /bin/cat "$_goenv_cache"; return; }; command goenv "$@"; }
+else
+    goenv() { :; }
 fi
 
 # `go env -w GOPRIVATE=...` writes a persistent value to ~/.config/go/env.
