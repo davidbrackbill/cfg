@@ -225,6 +225,15 @@
             "command": "/Users/db/.local/bin/nah_conditional.sh"
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/db/.claude/hooks/borg-guards.py pre"
+          }
+        ]
       }
     ],
     "PostToolUse": [
@@ -244,6 +253,15 @@
             "type": "command",
             "command": "/Users/db/.claude/hooks/golangci-lint-fix.sh",
             "statusMessage": "Auto-fixing Go lint..."
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/db/.claude/hooks/borg-guards.py post"
           }
         ]
       }

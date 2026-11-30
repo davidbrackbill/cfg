@@ -140,6 +140,8 @@ if [ -d "$HOME/db/borg" ]; then
     echo "==> Linking borg hooks..."
     mkdir -p "$HOME/.claude/skills/handoff"
     ln -sf "$HOME/db/borg/hooks/handoff.py" "$HOME/.claude/skills/handoff/handoff.py"
+    mkdir -p "$HOME/.claude/hooks"
+    ln -sf "$HOME/db/borg/hooks/guards.py" "$HOME/.claude/hooks/borg-guards.py"
 fi
 
 # ── nit (PR review suggestions; its skill is tracked in ~/.cfg) ────────────────
