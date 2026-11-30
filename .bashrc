@@ -196,11 +196,8 @@ alias bazel='aws-check && command bazel'
 # [[Mise]] — use shims (faster than eval activate which costs ~1.3s)
 export PATH="$HOME/.local/share/mise/shims:$PATH"
 
-# [[Goenv]]
-export GOENV_ROOT="$HOME/.goenv"
-export PATH="$GOENV_ROOT/shims:$GOENV_ROOT/bin:$PATH"
-export GOTOOLCHAIN=local
-export GO_BUILD_DEFINITIONS="$GOENV_ROOT/plugins/go-build/share/go-build"
+# [[Go]]
+export GOTOOLCHAIN=auto
 
 # [[Starship prompt]] — cache init script, invalidate when the binary changes
 if command -v starship &>/dev/null; then
