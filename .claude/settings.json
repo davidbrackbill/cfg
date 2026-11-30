@@ -168,69 +168,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/db/.local/bin/nah_conditional.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "Read",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/db/.local/bin/nah_conditional.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/db/.local/bin/nah_conditional.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/db/.local/bin/nah_conditional.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "Glob",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/db/.local/bin/nah_conditional.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "Grep",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/db/.local/bin/nah_conditional.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "mcp__.*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/db/.local/bin/nah_conditional.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
             "command": "/Users/db/.claude/hooks/borg-guards.py pre"
           }
         ]

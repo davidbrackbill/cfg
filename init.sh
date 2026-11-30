@@ -54,11 +54,6 @@ npx puppeteer browsers install chrome-headless-shell
 echo "==> Installing pre-commit..."
 mise use -g pipx:pre-commit
 
-# ── nah (Claude Code permissions hook) ────────────────────────────────────────
-echo "==> Installing nah..."
-mise use -g pipx:nah
-uv pip install pyyaml --python "$(mise where pipx-nah)/nah/bin/python"
-
 # ── Bare repo ──────────────────────────────────────────────────────────────────
 if [ ! -d "$HOME/.cfg" ]; then
     echo "==> Setting up bare repo at ~/.cfg..."
