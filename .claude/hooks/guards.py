@@ -10,7 +10,6 @@ CD = re.compile(r"\s*cd\s+(\S+)\s*&&")
 GIT_C = re.compile(r"\bgit\s+-C\s+(\S+)")
 COMMIT = re.compile(r"\bgit\b[^|;&\n]*\bcommit\b")
 POLL = re.compile(r"\b(for|while|until)\b[\s\S]*\bsleep\s+\d")
-SEARCH = re.compile(r"(?:^|[|;&(\n]|\bxargs|\bthen|\bdo)\s*(find|grep|egrep|fgrep)\b")
 CODE = {
     "//": {
         ".go",
@@ -65,9 +64,6 @@ def pre_bash(tool_input, cwd):
             return "Don't commit on main. Start a fresh worktree off an up-to-date main and commit there."
     if POLL.search(command) and not tool_input.get("run_in_background"):
         return "Don't poll in the foreground. Run the wait with run_in_background or Monitor and return to the user."
-    if m := SEARCH.search(command):
-        tool = "fd" if m.group(1) == "find" else "rg"
-        return f"Use {tool} instead of {m.group(1)}."
     return None
 
 

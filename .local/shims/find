@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# find -> fd for [path...] [-name|-iname P] [-type f|d|l] [-maxdepth N]; anything else goes to the real find.
+paths=() pat='*' opts=()
+orig=("$@")
+while [ $# -gt 0 ]; do
+  case $1 in
+    -name) pat=$2; shift 2 ;;
+    -iname) pat=$2; opts+=(--ignore-case); shift 2 ;;
+    -type) opts+=(-t "$2"); shift 2 ;;
+    -maxdepth) opts+=(-d "$2"); shift 2 ;;
+    -print) shift ;;
+    -*|\(|\!) exec /usr/bin/find "${orig[@]}" ;;
+    *) paths+=("$1"); shift ;;
+  esac
+done
+exec fd -H -I "${opts[@]}" -g "$pat" "${paths[@]:-.}"

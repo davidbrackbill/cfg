@@ -25,13 +25,10 @@ def test_commit_on_main_is_denied_unless_local_only(tmp_path):
     assert "main" in guards.pre_bash({"command": f"cd {tmp_path} && git -C d commit -qam x"}, tmp_path / "b")
 
 
-def test_poll_loops_and_search_tools():
+def test_poll_loops():
     loop = "for i in $(seq 1 30); do gh pr checks; sleep 15; done"
     assert "background" in guards.pre_bash({"command": loop}, ".")
     assert guards.pre_bash({"command": loop, "run_in_background": True}, ".") is None
-    assert guards.pre_bash({"command": "find . -name x"}, ".") == "Use fd instead of find."
-    assert guards.pre_bash({"command": "ls | grep x"}, ".") == "Use rg instead of grep."
-    assert guards.pre_bash({"command": "git grep x; rg find; fd grep"}, ".") is None
 
 
 def test_added_comments_are_flagged(tmp_path):

@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# grep -> rg for common use; anything else goes to the real grep.
+for a in "$@"; do
+  case $a in
+    --color*|--) ;;
+    --*|-*[LTUbyz]*) exec /usr/bin/grep "$@" ;;
+  esac
+done
+args=()
+for a in "$@"; do
+  if [[ $a == -[a-zA-Z]* ]]; then
+    f=
+    for ((i = 1; i < ${#a}; i++)); do
+      c=${a:i:1}
+      case $c in
+        r|R|E) ;;                       # rg is recursive and extended by default
+        h) args+=(--no-filename) ;;
+        H) args+=(--with-filename) ;;
+        s) args+=(--no-messages) ;;
+        *) f+=$c ;;
+      esac
+    done
+    [ -z "$f" ] || args+=("-$f")
+  else
+    args+=("$a")
+  fi
+done
+exec rg "${args[@]}"

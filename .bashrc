@@ -1,3 +1,5 @@
+# grep/find shims that call rg/fd (before the non-interactive early return)
+export PATH="$HOME/.local/shims:$PATH"
 # Available in all shells
 cfg() { git --git-dir="$HOME/.cfg" --work-tree="$HOME" "$@"; }
 
