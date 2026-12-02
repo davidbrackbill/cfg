@@ -23,7 +23,7 @@ brew install \
     docker-credential-helper-ecr \
     go go-task \
     cloc \
-    herdr
+    herdr beads
 
 echo "==> Installing casks..."
 brew tap notwadegrimridge/brew

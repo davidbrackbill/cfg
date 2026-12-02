@@ -8,7 +8,7 @@ If you recommend an option that is local and reversible (an edit on a branch, a 
 
 Start new work in a fresh worktree off an up-to-date main.
 
-When we defer something ("later", "out of scope"), log it as a shadow task (`add_tasks`) with the repo and a one-line why, and tell me its id.
+When we defer something ("later", "out of scope"), log it in my beads planning database: `bd -C ~/.beads-planning create "<title>" -d "<one-line why>" -l repo:<owner/repo>`, and tell me its title. Find open work with `bd -C ~/.beads-planning ready` or `list`.
 
 When I ask to see long text (prompts, drafts, instructions), write it to the scratchpad and open it in `nvim` in a new herdr tab instead of printing it.
 
