@@ -138,7 +138,7 @@
       "~/ld"
     ]
   },
-  "model": "sonnet",
+  "model": "haiku",
   "hooks": {
     "Notification": [
       {
@@ -237,5 +237,6 @@
   "preferredNotifChannel": "terminal_bell",
   "autoScrollEnabled": true,
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "enableArtifact": false
 }
