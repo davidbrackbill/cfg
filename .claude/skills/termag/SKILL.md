@@ -1,7 +1,6 @@
 ---
 name: termag
-description: Use a termag box (LaunchDarkly DevSpeed's EC2 agent workspaces) from the laptop. Covers first-time setup (CLI, SSM plugin, login, SSH key, GitHub, AWS profile), starting/creating a box, SSH over SSM, running git/Go/regen work on the box, and reviewing diffs with lazygit. Use when asked to use, set up, start, SSH into, or run work on a termag box, or when a heavy gonfalon task (merge + regen, bazel, dev stack) should run off the laptop.
-argument-hint: <what to do on the box, e.g. "run spec regen on PR 74844">
+description: Use for termag boxes, or gonfalon build work run on a termag box.
 ---
 
 # termag
