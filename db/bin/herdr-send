@@ -43,11 +43,15 @@ agent=$(herdr pane get "$pane" | jq -r '.result.pane.agent // empty')
 if [ -z "$agent" ]; then
   extra=()
   [ -z "$model" ] || extra=(-- --model "$model")
-  herdr agent start "$tab_label" --kind "$kind" --pane "$pane" "${extra[@]}" >/dev/null 2>&1 || fail "could not start $kind in $pane"
+  name=$(printf '%s' "$tab_label" | tr 'A-Z' 'a-z' | tr -c 'a-z0-9_-' '-' | sed 's/^[^a-z]*//' | cut -c1-32)
+  [ -n "$name" ] || name=agent
+  started=$(herdr agent start "$name" --kind "$kind" --pane "$pane" "${extra[@]}" 2>&1) ||
+    fail "could not start $kind in $pane: $(printf '%s' "$started" | jq -r '.error.message // empty' 2>/dev/null || printf '%s' "$started")"
 fi
 
 out=$(herdr agent prompt "$pane" "$message" --wait --timeout $((timeout * 1000)) 2>&1) || {
   code=$(printf '%s' "$out" | jq -r '.error.code // empty' 2>/dev/null || true)
+  [ "$code" = timeout ] && { echo "sent to $ws_label/$tab_label ($pane): still working after ${timeout}s"; exit 0; }
   fail "${code:-prompt error} ($pane)"
 }
 
