@@ -1,0 +1,16 @@
+id = "db.agent-tools"
+name = "Agent Tools"
+version = "0.1.0"
+min_herdr_version = "0.9.0"
+description = "Name tabs after their Claude Code session title; jump to the next blocked/done agent."
+platforms = ["linux", "macos"]
+
+[[events]]
+on = "pane.agent_status_changed"
+command = ["bash", "name-tabs.sh"]
+
+[[actions]]
+id = "next-needy"
+title = "Next blocked, else done agent"
+contexts = ["workspace"]
+command = ["bash", "next-needy.sh"]

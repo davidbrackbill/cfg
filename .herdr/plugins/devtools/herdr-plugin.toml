@@ -1,0 +1,42 @@
+id = "db.devtools"
+name = "Dev Toggles"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "Persistent lazygit toggle + one-off dev stack tab (make watch / okteto deploy)."
+platforms = ["linux", "macos"]
+
+[[panes]]
+id = "lazygit"
+title = "lazygit"
+placement = "zoomed"
+command = ["lazygit"]
+
+[[panes]]
+id = "devstack"
+title = "dev stack"
+placement = "tab"
+command = ["bash", "devstack.sh"]
+
+[[actions]]
+id = "toggle-lazygit"
+title = "Toggle lazygit"
+contexts = ["workspace"]
+command = ["bash", "toggle-lazygit.sh"]
+
+[[actions]]
+id = "open-devstack"
+title = "Open dev stack"
+contexts = ["workspace"]
+command = ["bash", "open-devstack.sh"]
+
+[[keys.command]]
+key = "prefix+g"
+type = "plugin_action"
+command = "db.devtools.toggle-lazygit"
+description = "Toggle a persistent lazygit pane"
+
+[[keys.command]]
+key = "prefix+d"
+type = "plugin_action"
+command = "db.devtools.open-devstack"
+description = "Open a dev stack tab (watch + deploy)"

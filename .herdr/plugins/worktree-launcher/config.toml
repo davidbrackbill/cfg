@@ -1,0 +1,7 @@
+# Default config for the worktree-launcher plugin.
+# Copied conventions from ~/db/bin/wt + ~/.config/.wt.
+# Overridden by $HERDR_PLUGIN_CONFIG_DIR/config.toml once herdr creates that
+# directory for this plugin (edit the copy there, not this file).
+
+repos_dir = "~/ld"
+branch_prefix = "db/"

@@ -1,0 +1,24 @@
+id = "db.worktree-launcher"
+name = "Worktree Launcher"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "Fuzzy-pick a repo, name a branch, and open it as a worktree + workspace."
+platforms = ["linux", "macos"]
+
+[[actions]]
+id = "open"
+title = "New worktree workspace"
+contexts = ["workspace"]
+command = ["bash", "open-pane.sh"]
+
+[[panes]]
+id = "new"
+title = "New worktree"
+placement = "overlay"
+command = ["bash", "launch.sh"]
+
+[[keys.command]]
+key = "prefix+w"
+type = "plugin_action"
+command = "db.worktree-launcher.open"
+description = "Fuzzy-pick a repo and open a new worktree workspace"
