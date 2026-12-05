@@ -317,3 +317,5 @@ herdr() {
   fi
   echo "moved '$tab_name' to workspace $dest_ws (tab $new_tab)"
 }
+
+export PATH="$HOME/.local/bin:$PATH"
