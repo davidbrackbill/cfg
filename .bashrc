@@ -141,6 +141,10 @@ rgf() {
 # Lazygit for dotfiles bare repo
 cfgl() { lazygit --git-dir="$HOME/.cfg" --work-tree="$HOME"; }
 
+# macOS Keychain secrets: getkey <service> prints it; putkey <service> prompts (hidden) and stores/updates it
+getkey() { security find-generic-password -s "$1" -w; }
+putkey() { security add-generic-password -U -a "$USER" -s "$1" -w; }
+
 gitfind() {
     local input=$1 url host path pattern dir repo
     local skip=(Library .Trash go .cache .npm pnpm-store .rustup .goenv .bun .cargo .local)
