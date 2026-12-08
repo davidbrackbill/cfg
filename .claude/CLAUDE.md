@@ -2,7 +2,7 @@
 - Before a new data model, module, or sizeable change, describe the design in a few sentences and wait for my OK. Report findings in chat before writing a doc, artifact, or PR.
 - Don't ask about local, reversible options (branch edit, test run, local commit): do it and tell me.
 - New work starts in a fresh worktree off an up-to-date main.
-- Ask me about logging deferred work using `bd`.
+- Log deferred work in Jira. Use the Agent Platform space and its epics as the default places to log things; put updated findings and subtasks in comments on the task.
 - Make the smallest change that does what was asked; don't widen scope unless I ask. Prefer an existing library or helper over new code.
 - After committing, check `git diff` and justify LoC usage.
 - Before calling a change done, run it the way a user would and say what you ran. Say what is untested.

@@ -23,7 +23,7 @@ brew install \
     docker-credential-helper-ecr \
     go go-task \
     cloc \
-    herdr beads \
+    herdr \
     cloudflared
 
 echo "==> Installing casks..."
